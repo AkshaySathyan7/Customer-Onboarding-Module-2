@@ -1,59 +1,108 @@
-import { useNavigate } from "react-router-dom";
-import { useCustomerBasicForm } from "../hooks/useCustomerBasicForm";
-import { MARITAL_STATUS_OPTIONS } from "../constants/basic.constants";
+import React from 'react';
+import { FormLayout } from '../../../../ui/components/form-layout/FormLayout';
+import { Input } from '../../../../ui/components/input/input';
+import { Select } from '../../../../ui/components/select/select';
+import { maritalStatusOptions, customerStatusOptions } from '../constants/basic.constants';
+import { type CustomerBasicFormData, type CustomerBasicFormErrors } from '../../../../types/customerBasic.types';
 
-import Input from "../../../../ui/components/input/input";
-import Select from "../../../../ui/components/select/select";
-import Button from "../../../../ui/components/button/Button";
-import FormLayout from "../../../../ui/components/form-layout/FormLayout";
+interface CustomerBasicFormProps {
+  formData: CustomerBasicFormData;
+  errors: CustomerBasicFormErrors;
+  onChange: (field: keyof CustomerBasicFormData, value: string) => void;
+  onBlur: (field: keyof CustomerBasicFormData) => void;
+}
 
-export default function CustomerBasicForm() {
-  const { formData, handleChange } = useCustomerBasicForm();
-  const navigate = useNavigate();
-
-  const handleNext = () => {
-    // later this can be API call
-    navigate("/customer-additional-information");
-  };
-
+export const CustomerBasicForm: React.FC<CustomerBasicFormProps> = ({
+  formData,
+  errors,
+  onChange,
+  onBlur,
+}) => {
   return (
-    <FormLayout title="Customer Basic Information">
-      <Input
-        label="Date of Birth"
-        type="date"
-        value={formData.dob}
-        onChange={(e) => handleChange("dob", e.target.value)}
-        required
-      />
-
-      {/* <Input label="Age" value={formData.age.toString()} disabled /> */}
-
-      <Select
-        label="Marital Status"
-        options={MARITAL_STATUS_OPTIONS}
-        value={formData.maritalStatus}
-        onChange={(value) => handleChange("maritalStatus", value)}
-      />
-
-      {formData.maritalStatus === "Married" && (
+    <form>
+      <FormLayout title="Basic Information">
         <Input
-          label="Spouse Name"
-          value={formData.spouseName}
-          onChange={(e) => handleChange("spouseName", e.target.value)}
+          label="First Name"
+          value={formData.firstName}
+          onChange={(e) => onChange('firstName', e.target.value)}
+          onBlur={() => onBlur('firstName')}
+          error={errors.firstName}
           required
         />
-      )}
+        <Input
+          label="Last Name"
+          value={formData.lastName}
+          onChange={(e) => onChange('lastName', e.target.value)}
+          onBlur={() => onBlur('lastName')}
+          error={errors.lastName}
+          required
+        />
+      </FormLayout>
 
-      <Input
-        label="Mobile Number"
-        value={formData.mobileNumber}
-        onChange={(e) => handleChange("mobileNumber", e.target.value)}
-        required
-      />
+      <FormLayout title="Personal Details">
+        <Input
+          label="Date of Birth"
+          type="date"
+          value={formData.dateOfBirth}
+          onChange={(e) => onChange('dateOfBirth', e.target.value)}
+          onBlur={() => onBlur('dateOfBirth')}
+          error={errors.dateOfBirth}
+          required
+        />
+        <Input
+          label="Age"
+          value={formData.age.toString()}
+          readOnly
+          disabled
+        />
+      </FormLayout>
 
-      {/* <Input label="Customer Status" value={formData.status} disabled /> */}
+      <FormLayout>
+        <Select
+          label="Marital Status"
+          value={formData.maritalStatus}
+          onChange={(e) => onChange('maritalStatus', e.target.value)}
+          options={maritalStatusOptions}
+        />
+        {formData.maritalStatus === 'Married' && (
+          <Input
+            label="Spouse Name"
+            value={formData.spouseName}
+            onChange={(e) => onChange('spouseName', e.target.value)}
+            onBlur={() => onBlur('spouseName')}
+            error={errors.spouseName}
+            required
+          />
+        )}
+      </FormLayout>
 
-      <Button label="Next" onClick={handleNext} />
-    </FormLayout>
+      <FormLayout title="Contact Information">
+        <Input
+          label="Mobile Number"
+          value={formData.mobileNumber}
+          onChange={(e) => onChange('mobileNumber', e.target.value)}
+          onBlur={() => onBlur('mobileNumber')}
+          error={errors.mobileNumber}
+          required
+        />
+        <Input
+          label="Email"
+          type="email"
+          value={formData.email}
+          onChange={(e) => onChange('email', e.target.value)}
+          onBlur={() => onBlur('email')}
+          error={errors.email}
+        />
+      </FormLayout>
+
+      <FormLayout columns={1}>
+        <Select
+          label="Customer Status"
+          value={formData.customerStatus}
+          onChange={(e) => onChange('customerStatus', e.target.value)}
+          options={customerStatusOptions}
+        />
+      </FormLayout>
+    </form>
   );
-}
+};

@@ -1,27 +1,26 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import React from 'react';
+import CustomerBasicInformation from './pages/customer-basic-information';
+import CustomerAdditionalInformation from './pages/customer-additional-information';
+import './styles/global.css';
 
-import CustomerBasicInformation from "./pages/customer-basic-information";
-import CustomerAdditionalInformation from "./pages/customer-additional-information";
+const App: React.FC = () => {
+  const getCurrentPage = () => {
+    const hash = window.location.hash;
+    
+    switch (hash) {
+      case '#/additional-info':
+        return <CustomerAdditionalInformation />;
+      case '#/basic-info':
+      default:
+        return <CustomerBasicInformation />;
+    }
+  };
 
-export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route
-          path="/"
-          element={<Navigate to="/customer-basic-information" />}
-        />
-
-        <Route
-          path="/customer-basic-information"
-          element={<CustomerBasicInformation />}
-        />
-
-        <Route
-          path="/customer-additional-information"
-          element={<CustomerAdditionalInformation />}
-        />
-      </Routes>
-    </BrowserRouter>
+    <div className="app-container">
+      {getCurrentPage()}
+    </div>
   );
-}
+};
+
+export default App;

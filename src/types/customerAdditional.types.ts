@@ -1,12 +1,20 @@
-export type OccupationType = "Salaried" | "Self-Employed";
-
 export interface CustomerAdditionalFormData {
+  occupation: 'Salaried' | 'Business' | 'Student' | 'Unemployed' | '';
   annualIncome: string;
-  occupation: OccupationType;
   employerName: string;
-  ownsAsset: boolean;
+  designation: string;
+  ownAsset: 'Yes' | 'No' | '';
   assetDetails: string;
-  hasHomeLoan: boolean;
+  hasHomeLoan: 'Yes' | 'No' | '';
   homeLoanAmount: string;
   homeLoanCompany: string;
+}
+
+export interface CustomerAdditionalFormErrors {
+  annualIncome?: string;
+  employerName?: string;
+  designation?: string;
+  assetDetails?: string;
+  homeLoanAmount?: string;
+  homeLoanCompany?: string;
 }

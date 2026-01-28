@@ -1,11 +1,20 @@
-export type MaritalStatus = "Single" | "Married";
-export type CustomerStatus = "Active" | "Inactive";
-
 export interface CustomerBasicFormData {
-  dob: string;
+  firstName: string;
+  lastName: string;
+  dateOfBirth: string;
   age: number;
-  maritalStatus: MaritalStatus;
+  maritalStatus: 'Single' | 'Married' | 'Divorced' | 'Widowed';
   spouseName: string;
   mobileNumber: string;
-  status: CustomerStatus;
+  email: string;
+  customerStatus: 'Active' | 'Inactive' | 'Pending';
+}
+
+export interface CustomerBasicFormErrors {
+  firstName?: string;
+  lastName?: string;
+  dateOfBirth?: string;
+  mobileNumber?: string;
+  email?: string;
+  spouseName?: string;
 }

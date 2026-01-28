@@ -1,34 +1,63 @@
-import React from "react";
+import React from 'react';
+import { colors, spacing, borderRadius } from '../../../constants/variants';
 
-interface InputProps {
+interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   label: string;
-  value: string;
-  type?: string;
-  disabled?: boolean;
+  error?: string;
   required?: boolean;
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  fullWidth?: boolean;
 }
 
-export default function Input({
-  label,
-  value,
-  type = "text",
-  disabled = false,
-  required = false,
-  onChange,
-}: InputProps) {
+export const Input: React.FC<InputProps> = ({ 
+  label, 
+  error, 
+  required, 
+  fullWidth = false,
+  ...props 
+}) => {
   return (
-    <div className="form-field">
-      <label>
+    <div style={{ 
+      marginBottom: spacing.lg,
+      width: fullWidth ? '100%' : 'auto' 
+    }}>
+      <label style={{
+        display: 'block',
+        marginBottom: spacing.xs,
+        fontSize: '14px',
+        fontWeight: 500,
+        color: colors.textPrimary,
+      }}>
         {label}
-        {required && <span className="required">*</span>}
+        {required && <span style={{ color: colors.danger, marginLeft: 2 }}>*</span>}
       </label>
       <input
-        type={type}
-        value={value}
-        disabled={disabled}
-        onChange={onChange}
+        {...props}
+        style={{
+          width: '100%',
+          padding: `${spacing.md} ${spacing.lg}`,
+          border: `1px solid ${error ? colors.danger : colors.border}`,
+          borderRadius: borderRadius.md,
+          fontSize: '14px',
+          transition: 'border-color 0.2s',
+          outline: 'none',
+        }}
+        onFocus={(e) => {
+          e.target.style.borderColor = colors.borderFocus;
+        }}
+        onBlur={(e) => {
+          e.target.style.borderColor = error ? colors.danger : colors.border;
+        }}
       />
+      {error && (
+        <p style={{
+          color: colors.danger,
+          fontSize: '12px',
+          marginTop: spacing.xs,
+          marginBottom: 0,
+        }}>
+          {error}
+        </p>
+      )}
     </div>
   );
-}
+};
